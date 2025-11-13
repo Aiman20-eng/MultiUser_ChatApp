@@ -1,0 +1,305 @@
+        /*
+         * -----------------------------------------------------
+         * الألوان الليلية الهادئة (Dark Mode Variables)
+         * -----------------------------------------------------
+         */
+
+        :root {
+            /* ألوان ليلية هادئة ومريحة للعين */
+            --color-background: #121212; /* خلفية داكنة جداً (خلفية الجسم) */
+            --color-container-bg: #1e1e1e; /* خلفية الحاوية الرئيسية (أغمق قليلاً) */
+            --color-primary: #8AB4F8; /* أزرق فاتح وناعم للتركيز والأزرار */
+            --color-text: #E8EAED; /* لون نص فاتح ومريح (رمادي فاتح) */
+            --color-sent-bg: #004d40; /* خلفية الرسائل المرسلة (أخضر داكن هادئ) */
+            --color-received-bg: #333333; /* خلفية الرسائل المستلمة (رمادي داكن) */
+            --color-border: #303030; /* لون حدود داكن ناعم */
+            --color-date: #AAAAAA; /* لون التاريخ/العلامات الزمنية */
+        }
+
+        /*
+         * -----------------------------------------------------
+         * التنسيقات الأساسية وإعادة الضبط
+         * -----------------------------------------------------
+         */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border:0;
+        }
+
+        body {
+            background-color: var(--color-background);
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            color: var(--color-text);
+            direction: rtl;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /*
+         * -----------------------------------------------------
+         * تنسيق حاوية التطبيق الرئيسية (#container)
+         * -----------------------------------------------------
+         */
+
+        #container {
+            background-color: var(--color-container-bg);
+            border-radius: 12px;
+            /* ظل خفيف وناعم لإضافة عمق */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 800px;
+            /* استخدام ارتفاع مرن لضمان التجاوب الكامل */
+            min-height: 90vh; 
+            max-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /*
+         * -----------------------------------------------------
+         * تنسيق صندوق الدردشة (#chatbox)
+         * -----------------------------------------------------
+         */
+
+        #chatbox {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* شريط التمرير مخصص (للوضع الليلي) */
+        #chatbox::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chatbox::-webkit-scrollbar-thumb {
+            background-color: var(--color-border);
+            border-radius: 4px;
+        }
+        #chatbox::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        /*
+         * -----------------------------------------------------
+         * تنسيق الرسالة الفردية (.message)
+         * -----------------------------------------------------
+         */
+
+        .message {
+            display: flex;
+            max-width: 90%; /* زيادة قليلة في العرض */
+            align-items: flex-end;
+        }
+
+        .chat-data {
+            padding: 10px 15px;
+            border-radius: 10px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            /* تحديد عرض أدنى لضمان تنسيق التاريخ بشكل جيد */
+            min-width: 120px;
+            font-weight:bold;
+            border-bottom:1px solid white;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-inline-end: 5px;
+            flex-shrink: 0;
+        }
+
+        .separator {
+            color: var(--color-date);
+            margin-inline-end: 5px;
+            flex-shrink: 0;
+        }
+
+        .message-text {
+            flex-grow: 1;
+            margin-inline-end: 10px;
+            color: var(--color-text);
+            min-width: 50px;
+        }
+
+        .message-date {
+            font-size: 0.7rem; /* تصغير حجم التاريخ قليلاً */
+            color: var(--color-date);
+            align-self: flex-end;
+            margin-top: 5px;
+            text-align: end;
+            flex-basis: 100%;
+        }
+
+        /* تنسيق الرسائل المستلمة (Received) */
+        .message.received {
+            align-self: flex-start;
+        }
+        .message.received .chat-data {
+            background-color: var(--color-received-bg);
+            border: 1px solid var(--color-received-bg);
+            border-top-right-radius: 0;
+        }
+
+        /* تنسيق الرسائل المرسلة (Sent) */
+        .message.sent {
+            align-self: flex-end;
+        }
+        .message.sent .chat-data {
+            background-color: var(--color-sent-bg);
+            border: 1px solid var(--color-sent-bg);
+            border-top-left-radius: 0;
+            /* نص أبيض لتباين أفضل مع الخلفية الداكنة للرسالة */
+            color: white; 
+        }
+        /* تعديل لون اسم المستخدم داخل فقاعة الرسالة المرسلة */
+        .message.sent .user-name {
+            color: var(--color-text); /* لون فاتح ناعم */
+        }
+
+
+        /*
+         * -----------------------------------------------------
+         * تنسيق نموذج الإرسال (Form)
+         * -----------------------------------------------------
+         */
+
+        #message-form {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-container-bg);
+            gap: 10px;
+        }
+
+        #message-form input[type="text"],
+        #message-form textarea {
+            padding: 10px 15px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--color-text);
+            background-color: #2D2D2D; /* خلفية داكنة لحقول الإدخال */
+            transition: border-color 0.3s, box-shadow 0.3s;
+            resize: none;
+        }
+        /* لون النص Placeholder في الوضع الليلي */
+        #message-form input::placeholder,
+        #message-form textarea::placeholder {
+            color: #777777;
+        }
+
+        #message-form input[type="text"]:focus,
+        #message-form textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.2);
+            outline: none;
+            background-color: #2D2D2D;
+        }
+
+        #message-form input[name="name"] {
+            width: 25%;
+            flex-shrink: 0;
+        }
+
+        #message-form textarea {
+            flex-grow: 1;
+            height: 45px;
+            min-height: 45px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        #send-btn {
+            background-color: var(--color-primary);
+            color: var(--color-container-bg); /* لون نص داكن لتباين أفضل */
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            flex-shrink: 0;
+            font-size: 1rem;
+            height: 45px;
+        }
+
+        #send-btn:hover {
+            background-color: #6d9fee; /* تظليل عند التمرير */
+        }
+
+        #send-btn:active {
+            transform: scale(0.98);
+        }
+
+        /*
+         * -----------------------------------------------------
+         * الاستجابة (Responsiveness) الكاملة
+         * -----------------------------------------------------
+         */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+            }
+
+            #container {
+                height: 100vh;
+                border-radius: 0;
+                max-width: none;
+            }
+
+            #message-form {
+                flex-wrap: wrap;
+                padding: 10px;
+                gap: 8px;
+            }
+
+            /* ترتيب العناصر ليكون حقل الرسالة والزر متجاورين في الأسفل */
+            #message-form input[name="name"] {
+                width: 100%;
+                order: 1;
+                height: 40px;
+            }
+
+            #message-form textarea {
+                width: calc(100% - 68px); 
+                order: 2;
+                height: 40px;
+                min-height: 40px;
+            }
+
+            #send-btn {
+                width: 60px;
+                height: 40px;
+                padding: 10px;
+                font-size: 0.9rem;
+                order: 3;
+            }
+
+            .message {
+                max-width: 100%;
+            }
+        }
+
+        /* لتحسين التجاوب على شاشات التابلت */
+        @media (min-width: 601px) and (max-width: 800px) {
+            #message-form input[name="name"] {
+                width: 30%;
+            }
+        }
